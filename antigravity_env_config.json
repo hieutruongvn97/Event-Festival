@@ -2,10 +2,10 @@
   "project_metadata": {
     "project_name": "Tra Cứu Lễ Hội Địa Phương Việt Nam (2026–2099)",
     "author": "MH-SAMA",
-    "version": "3.6.1",
-    "last_updated": "2026-11-08",
+    "version": "3.9.0",
+    "last_updated": "2026-12-04",
     "architecture": "Single-File Serverless Web App (HTML5 + CSS3 + Vanilla JS) with Google Sheets & Apps Script Backend",
-    "primary_entry_file": "TraCuuLeHoi_v1.8.html",
+    "primary_entry_file": "index.html",
     "web_entry_file": "index.html",
     "guest_export_file": "TraCuuLeHoi_THU_KhachXem.html",
     "backend_script_file": "Code.gs"

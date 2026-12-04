@@ -3,11 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#1e3a8a" />
+  <meta name="description" content="Tra cứu & đối chiếu Âm - Dương lịch các ngày lễ hội truyền thống địa phương Việt Nam và lịch sự kiện gia đình (2026–2099). Hỗ trợ xem Thẻ, Bảng, Lịch Tháng và đồng bộ Google Sheets." />
+  <meta name="theme-color" content="#0e1322" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="manifest" href="manifest.json" />
   <title>Tra Cứu Lễ Hội Địa Phương Việt Nam (2026–2099)</title>
+  <script>
+    (function() {
+      try {
+        var savedTheme = localStorage.getItem("vn_festivals_theme");
+        if (savedTheme === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+          var mt = document.getElementById("metaThemeColor");
+          if (mt) mt.setAttribute("content", "#f8fafc");
+        } else {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
       --bg-main: #0d0f12;
@@ -28,7 +46,7 @@
       --badge-other-text: #38bdf8;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Be Vietnam Pro', 'Segoe UI', system-ui, -apple-system, sans-serif; }
     body {
       background: 
         radial-gradient(ellipse at 50% 0%, rgba(239, 68, 68, 0.16) 0%, transparent 55%),
@@ -176,8 +194,36 @@
       position: fixed;
       top: 10px;
       right: 18px;
-      z-index: 99999;
+      z-index: 9200;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
     }
+    .hub-theme-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      transition: all 0.22s ease;
+      -webkit-tap-highlight-color: transparent;
+      flex-shrink: 0;
+    }
+    .hub-theme-btn:hover {
+      border-color: #f59e0b;
+      transform: translateY(-1px) scale(1.04);
+      box-shadow: 0 0 14px rgba(245, 158, 11, 0.4);
+    }
+    .hub-theme-btn .icon-moon { display: none; }
+    html[data-theme="light"] .hub-theme-btn .icon-sun { display: none; }
+    html[data-theme="light"] .hub-theme-btn .icon-moon { display: block; }
 
     /* Viên thuốc nhỏ gọn mặc định */
     .hub-trigger-pill {
@@ -942,7 +988,7 @@
       background: rgba(0,0,0,0.75);
       align-items: center;
       justify-content: center;
-      z-index: 1000;
+      z-index: 10050 !important;
       padding: 16px;
       overflow-y: auto;
     }
@@ -1067,7 +1113,7 @@
       position: fixed;
       bottom: 20px;
       right: 20px;
-      z-index: 2000;
+      z-index: 10200;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -1866,7 +1912,7 @@
       position: fixed;
       bottom: 24px;
       right: 18px;
-      z-index: 9999;
+      z-index: 9050;
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -1984,7 +2030,7 @@
         position: fixed;
         top: 8px;
         right: 8px;
-        z-index: 9999;
+        z-index: 9200;
       }
       .hub-trigger-pill {
         padding: 4px 8px;
@@ -2543,11 +2589,14 @@
       color: #818cf8;
       pointer-events: none;
     }
+    .search-box-wrapper .search-icon-inside svg {
+      display: block;
+    }
     .search-box-wrapper .search-input {
       width: 100%;
-      padding-left: 32px;
-      padding-right: 28px;
-      height: 34px;
+      padding-left: 34px;
+      padding-right: 60px;
+      height: 36px;
       background: rgba(28, 38, 64, 0.8);
       color: #f8fafc;
       border: 1px solid rgba(245, 158, 11, 0.25);
@@ -2562,9 +2611,38 @@
       box-shadow: 0 0 10px rgba(245, 158, 11, 0.35);
       background: rgba(35, 48, 80, 0.95);
     }
-    .search-clear-btn {
+    .search-voice-btn {
       position: absolute;
       right: 8px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #38bdf8;
+      cursor: pointer;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      transition: 0.2s;
+    }
+    .search-voice-btn:hover {
+      background: rgba(56, 189, 248, 0.25);
+      color: #fff;
+    }
+    .search-voice-btn.is-listening {
+      background: rgba(239, 68, 68, 0.28);
+      border-color: #ef4444;
+      color: #fca5a5;
+      animation: voicePulse 1s infinite;
+    }
+    @keyframes voicePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(239, 68, 68, 0); }
+    }
+    .search-clear-btn {
+      position: absolute;
+      right: 36px;
       background: none;
       border: none;
       color: var(--text-muted);
@@ -3339,16 +3417,17 @@
     }
     .tools-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
-      padding: 12px 16px 24px 16px;
+      padding: 12px 14px 24px 14px;
       overflow-y: auto;
     }
     .tool-card-btn {
       display: flex;
       align-items: center;
-      gap: 10px;
-      padding: 12px;
+      gap: 8px;
+      padding: 10px;
+      min-width: 0;
       border-radius: 14px;
       background: rgba(30, 41, 59, 0.85);
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -3417,8 +3496,17 @@
         position: fixed !important;
         top: 8px !important;
         right: 10px !important;
-        z-index: 9999 !important;
+        z-index: 9200 !important;
         max-width: calc(100vw - 16px) !important;
+        gap: 6px !important;
+      }
+      .hub-theme-btn {
+        width: 30px !important;
+        height: 30px !important;
+      }
+      /* Chừa khoảng trống phía trên để Floating Hub không đè lên Tiêu đề */
+      .header-wrapper {
+        padding-top: 44px !important;
       }
       .hub-trigger-pill {
         padding: 4px 10px !important;
@@ -3596,17 +3684,27 @@
       }
       .filter-row-date {
         display: grid !important;
-        grid-template-columns: 1fr 1fr !important;
+        grid-template-columns: 1.45fr 1fr !important;
         gap: 6px !important;
         width: 100% !important;
         margin-left: 0 !important;
       }
+      .filter-col {
+        width: 100%;
+        min-width: 0;
+      }
+      .filter-lbl {
+        font-size: 0.74rem;
+      }
       .month-select, .year-select {
         width: 100% !important;
+        min-width: 0 !important;
+        flex: 1 1 0 !important;
         height: 36px !important;
         border-radius: 10px !important;
-        font-size: 16px !important;
-        padding: 6px 8px !important;
+        font-size: 13.5px !important;
+        padding: 4px 6px !important;
+        white-space: nowrap !important;
       }
 
       /* THANH NÚT HÀNH ĐỘNG GỌN GÀNG (NÚT CHÍNH + NÚT TIỆN ÍCH CÙNG 1 HÀNG) */
@@ -3734,7 +3832,7 @@
         bottom: 0;
         left: 0;
         right: 0;
-        z-index: 9998;
+        z-index: 9100;
         background: rgba(11, 15, 29, 0.96);
         backdrop-filter: blur(16px);
         -webkit-backdrop-filter: blur(16px);
@@ -3780,12 +3878,905 @@
       }
     }
 
+
+    /* ========================================================================= */
+    /* BỔ SUNG CSS CHUẨN HÓA CHO UI v3.9.0 (SVG, DROPDOWN, FILTER BAR, DOCK, LIGHT THEME) */
+    /* ========================================================================= */
+    .ui-svg {
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    .btn, .view-toggle-btn, .tab-btn, .user-action-link, .cal-nav-btn, .btn-toggle-toolbar, .btn-customize-cols {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .toolbar-toggle-arrow {
+      display: inline-flex;
+      align-items: center;
+      transition: transform 0.22s ease;
+    }
+    .toolbar.is-collapsed .toolbar-toggle-arrow {
+      transform: rotate(180deg);
+    }
+
+    /* Thanh tóm tắt kết quả lọc (Filter Result Summary Bar) */
+    .filter-result-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 7px 14px;
+      margin-bottom: 12px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.81rem;
+      color: var(--text-muted);
+    }
+    .filter-result-left {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-result-count strong {
+      color: #fbbf24;
+      font-weight: 800;
+    }
+    .filter-active-chips {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .filter-chip-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+    }
+    .btn-clear-all-filters {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: 0.2s;
+    }
+    .btn-clear-all-filters:hover {
+      background: rgba(239, 68, 68, 0.25);
+      color: #fff;
+    }
+
+    /* Menu Dropdown nhóm Quản trị & Dữ liệu trên PC */
+    .action-dropdown-wrap {
+      position: relative;
+      display: inline-flex;
+    }
+    .btn-more-actions {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.85), rgba(15, 23, 42, 0.92));
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fde68a;
+    }
+    .btn-more-actions:hover {
+      border-color: #f59e0b;
+      background: rgba(30, 41, 59, 0.98);
+    }
+    .action-dropdown-menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      min-width: 268px;
+      background: linear-gradient(145deg, rgba(20, 28, 48, 0.98) 0%, rgba(10, 15, 26, 0.99) 100%);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      border-radius: 14px;
+      padding: 8px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(16px);
+      z-index: 9080;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .action-dropdown-wrap.is-open .action-dropdown-menu {
+      display: flex;
+      animation: mobileFadeIn 0.16s ease;
+    }
+    .action-dropdown-section {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .action-dropdown-title {
+      font-size: 0.68rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      padding: 4px 10px 2px;
+    }
+    .action-dropdown-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      margin: 4px 4px;
+    }
+    .action-dropdown-item {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      color: #e2e8f0;
+      padding: 8px 10px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-align: left;
+      transition: 0.15s;
+    }
+    .action-dropdown-item:hover {
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.28);
+      color: #fef08a;
+    }
+    .action-dropdown-item.danger:hover {
+      background: rgba(239, 68, 68, 0.14);
+      border-color: rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+    }
+
+    /* Sửa triệt để CSS cho Modal Bottom Sheet (#mobileToolsModal) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 10050 !important;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    .modal-card.mobile-bottom-sheet {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 18px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fde68a;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 0;
+    }
+    .modal-close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #cbd5e1;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-close-btn:hover {
+      background: rgba(239, 68, 68, 0.25);
+      color: #fff;
+    }
+    .mobile-tools-content {
+      overflow-y: auto;
+      max-height: calc(85vh - 70px);
+    }
+    .tool-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: rgba(245, 158, 11, 0.12);
+      color: #fbbf24;
+      flex-shrink: 0;
+    }
+    .tool-badge-inline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #ef4444;
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 800;
+      margin-left: 4px;
+    }
+
+    /* Nút giữa nâng nổi & badge trên Mobile Bottom Dock */
+    @media (max-width: 640px) {
+      .action-dropdown-wrap {
+        display: none !important;
+      }
+      .search-box-wrapper {
+        flex: 0 0 auto !important;
+        height: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+      }
+      .toast-container {
+        bottom: calc(78px + env(safe-area-inset-bottom, 0px)) !important;
+        right: 10px !important;
+        left: 10px !important;
+        max-width: none !important;
+      }
+      .cal-nav-btn {
+        font-size: 0.76rem !important;
+        padding: 6px 8px !important;
+        white-space: nowrap !important;
+      }
+      .cal-today-tag {
+        display: none !important;
+      }
+      .cal-cell.today {
+        border-width: 2px !important;
+        box-shadow: inset 0 0 0 1px rgba(245, 158, 11, 0.35) !important;
+      }
+      .search-box-wrapper .search-input {
+        padding-left: 36px !important;
+        padding-right: 68px !important;
+      }
+      .search-voice-btn {
+        width: 28px !important;
+        height: 28px !important;
+        right: 8px !important;
+      }
+      .search-clear-btn {
+        right: 40px !important;
+      }
+      .filter-result-bar {
+        padding: 6px 10px;
+        font-size: 0.76rem;
+        margin-bottom: 10px;
+      }
+      .mobile-bottom-nav {
+        padding: 5px 6px calc(5px + env(safe-area-inset-bottom, 0px)) 6px !important;
+        overflow: visible !important;
+      }
+      .mobile-bottom-nav .nav-item {
+        position: relative;
+        flex: 1 1 0;
+        padding: 4px 2px !important;
+      }
+      .mobile-bottom-nav .nav-item-center {
+        margin-top: -22px;
+        flex: 1.05 1 0;
+      }
+      .mobile-bottom-nav .nav-center-orb {
+        width: 46px;
+        height: 46px;
+        border-radius: 9999px;
+        background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+        color: #fff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 3px solid #0b0f1d;
+        box-shadow: 0 6px 18px rgba(245, 158, 11, 0.55);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .mobile-bottom-nav .nav-item-center.active .nav-center-orb {
+        background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        color: #0b0f1d;
+        box-shadow: 0 6px 22px rgba(251, 191, 36, 0.75);
+        transform: translateY(-2px);
+      }
+      .mobile-bottom-nav .nav-item-center.active {
+        background: transparent !important;
+        color: #fbbf24 !important;
+      }
+      .nav-mini-badge {
+        position: absolute;
+        top: 1px;
+        right: 16%;
+        min-width: 15px;
+        height: 15px;
+        padding: 0 4px;
+        border-radius: 999px;
+        background: #ef4444;
+        color: #fff;
+        font-size: 0.6rem;
+        font-weight: 800;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .nav-pending-dot {
+        position: absolute;
+        top: 3px;
+        right: 22%;
+        width: 8px;
+        height: 8px;
+        border-radius: 999px;
+        background: #ef4444;
+        box-shadow: 0 0 6px #ef4444;
+      }
+    }
+
+    /* ========================================================================= */
+    /* BREAKPOINT TABLET (641px - 1024px)                                        */
+    /* ========================================================================= */
+    @media (min-width: 641px) and (max-width: 1024px) {
+      .container {
+        max-width: 100%;
+        padding: 0 6px;
+      }
+      .header-wrapper {
+        padding-top: 42px;
+      }
+      .fest-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .cal-main-layout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .cal-inspector-card {
+        position: static;
+      }
+      .mobile-bottom-nav {
+        display: none !important;
+      }
+    }
+
+    /* ========================================================================= */
+    /* GÓI 3: CHẾ ĐỘ SÁNG (LIGHT MODE - ĐỌC RÕ NGOÀI TRỜI, TƯƠNG PHẢN CAO)      */
+    /* ========================================================================= */
+    html[data-theme="light"] {
+      --bg-main: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-panel: #f1f5f9;
+      --border: #cbd5e1;
+      --border-highlight: rgba(217, 119, 6, 0.45);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --accent-blue: #1d4ed8;
+      --accent-gold: #b45309;
+      --accent-gold-light: #92400e;
+      --badge-nam-bg: #dcfce7;
+      --badge-nam-text: #166534;
+      --badge-trung-bg: #ede9fe;
+      --badge-trung-text: #5b21b6;
+      --badge-bac-bg: #fef3c7;
+      --badge-bac-text: #92400e;
+      --badge-other-bg: #e0f2fe;
+      --badge-other-text: #075985;
+    }
+    html[data-theme="light"] body {
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(251, 191, 36, 0.16) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 18%, rgba(249, 115, 22, 0.08) 0%, transparent 45%),
+        linear-gradient(180deg, #fffdf7 0%, #f8fafc 40%, #f1f5f9 100%) !important;
+      color: #0f172a !important;
+    }
+    html[data-theme="light"] .app-title-text {
+      background: linear-gradient(135deg, #7c2d12 0%, #b45309 50%, #dc2626 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: none;
+    }
+    html[data-theme="light"] .today-banner {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%) !important;
+      border-color: rgba(217, 119, 6, 0.4) !important;
+      color: #0f172a !important;
+      box-shadow: 0 2px 10px rgba(180, 83, 9, 0.08);
+    }
+    html[data-theme="light"] .today-banner .solar-hl,
+    html[data-theme="light"] .today-banner .lunar-hl {
+      color: #b45309 !important;
+    }
+    html[data-theme="light"] .subtitle {
+      color: #334155 !important;
+    }
+    html[data-theme="light"] .subtitle-disclaimer {
+      color: #9a3412 !important;
+    }
+    html[data-theme="light"] .author-badge-gold {
+      background: #fef3c7 !important;
+      border-color: #f59e0b !important;
+      color: #92400e !important;
+    }
+    html[data-theme="light"] .header-intro-left.is-open {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+    }
+    html[data-theme="light"] .btn-mobile-intro {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #92400e !important;
+    }
+
+    /* Floating Hub & Theme Button Light */
+    html[data-theme="light"] .hub-trigger-pill,
+    html[data-theme="light"] .hub-theme-btn {
+      background: rgba(255, 255, 255, 0.95) !important;
+      border: 1px solid #cbd5e1 !important;
+      color: #0f172a !important;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1) !important;
+    }
+    html[data-theme="light"] .hub-trigger-name {
+      color: #0f172a !important;
+    }
+    html[data-theme="light"] .hub-chevron {
+      color: #b45309 !important;
+    }
+    html[data-theme="light"] .hub-dropdown-panel {
+      background: #ffffff !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16) !important;
+      color: #0f172a !important;
+    }
+    html[data-theme="light"] .hub-sync-box {
+      background: #f8fafc !important;
+      border-color: #e2e8f0 !important;
+    }
+    html[data-theme="light"] .status-pill {
+      background: #f1f5f9 !important;
+      border-color: #cbd5e1 !important;
+      color: #334155 !important;
+    }
+    html[data-theme="light"] .auth-pill {
+      background: #fef3c7 !important;
+      color: #92400e !important;
+      border-color: #f59e0b !important;
+    }
+    html[data-theme="light"] .auth-pill.unlocked {
+      background: #dcfce7 !important;
+      color: #166534 !important;
+      border-color: #4ade80 !important;
+    }
+    html[data-theme="light"] .user-action-link {
+      background: #f1f5f9 !important;
+      color: #1e293b !important;
+      border-color: #cbd5e1 !important;
+    }
+
+    /* Toolbar, Tabs, Inputs Light */
+    html[data-theme="light"] .toolbar {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
+    }
+    html[data-theme="light"] .tab-btn {
+      background: #f1f5f9 !important;
+      color: #334155 !important;
+      border-color: #cbd5e1 !important;
+    }
+    html[data-theme="light"] .tab-btn:hover {
+      background: #e2e8f0 !important;
+      color: #0f172a !important;
+    }
+    html[data-theme="light"] .tab-btn.active {
+      background: linear-gradient(135deg, #d97706, #ea580c) !important;
+      color: #ffffff !important;
+      border-color: #d97706 !important;
+    }
+    html[data-theme="light"] .tab-count {
+      background: rgba(15, 23, 42, 0.1) !important;
+      color: inherit !important;
+    }
+    html[data-theme="light"] .btn-toggle-toolbar {
+      background: #fffbeb !important;
+      border-color: #f59e0b !important;
+      color: #b45309 !important;
+    }
+    html[data-theme="light"] .search-box-wrapper .search-input,
+    html[data-theme="light"] .sort-select,
+    html[data-theme="light"] .month-select,
+    html[data-theme="light"] .year-select {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05) !important;
+    }
+    html[data-theme="light"] .search-box-wrapper .search-input::placeholder {
+      color: #64748b !important;
+    }
+    html[data-theme="light"] .search-icon-inside {
+      color: #475569 !important;
+    }
+    html[data-theme="light"] .search-voice-btn {
+      background: #e0f2fe !important;
+      color: #0369a1 !important;
+      border-color: #7dd3fc !important;
+    }
+    html[data-theme="light"] .view-toggle-wrap {
+      background: #e2e8f0 !important;
+      border-color: #cbd5e1 !important;
+    }
+    html[data-theme="light"] .view-toggle-btn {
+      color: #334155 !important;
+    }
+    html[data-theme="light"] .view-toggle-btn.active {
+      background: #ffffff !important;
+      color: #b45309 !important;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.1) !important;
+    }
+    html[data-theme="light"] .filter-result-bar {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #475569 !important;
+    }
+    html[data-theme="light"] .filter-result-count strong {
+      color: #b45309 !important;
+    }
+    html[data-theme="light"] .filter-chip-pill {
+      background: #e0f2fe !important;
+      border-color: #7dd3fc !important;
+      color: #0369a1 !important;
+    }
+    html[data-theme="light"] .btn-clear-all-filters {
+      background: #fee2e2 !important;
+      border-color: #fca5a5 !important;
+      color: #b91c1c !important;
+    }
+
+    /* Buttons & Dropdown Light */
+    html[data-theme="light"] .btn {
+      background: #ffffff !important;
+      color: #1e293b !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+    }
+    html[data-theme="light"] .btn:hover {
+      background: #f1f5f9 !important;
+      border-color: #94a3b8 !important;
+    }
+    html[data-theme="light"] .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #1d4ed8) !important;
+      color: #ffffff !important;
+      border-color: #1d4ed8 !important;
+    }
+    html[data-theme="light"] .btn-propose {
+      background: #dcfce7 !important;
+      color: #166534 !important;
+      border-color: #4ade80 !important;
+    }
+    html[data-theme="light"] .btn-family {
+      background: #fce7f3 !important;
+      color: #9d174d !important;
+      border-color: #f472b6 !important;
+    }
+    html[data-theme="light"] .btn-more-actions,
+    html[data-theme="light"] .btn-mobile-extra-tools {
+      background: #fffbeb !important;
+      color: #92400e !important;
+      border-color: #f59e0b !important;
+    }
+    html[data-theme="light"] .action-dropdown-menu {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.16) !important;
+    }
+    html[data-theme="light"] .action-dropdown-divider {
+      background: #e2e8f0 !important;
+    }
+    html[data-theme="light"] .action-dropdown-item {
+      color: #1e293b !important;
+    }
+    html[data-theme="light"] .action-dropdown-item:hover {
+      background: #fef3c7 !important;
+      color: #92400e !important;
+    }
+
+    /* Cards & Table Light */
+    html[data-theme="light"] .fest-card {
+      background: #ffffff !important;
+      border: 1px solid #cbd5e1 !important;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06) !important;
+    }
+    html[data-theme="light"] .fest-card-title,
+    html[data-theme="light"] .fest-name {
+      color: #0f172a !important;
+    }
+    html[data-theme="light"] .fest-card-location,
+    html[data-theme="light"] .fest-loc,
+    html[data-theme="light"] .fest-card-desc,
+    html[data-theme="light"] .detail-desc {
+      color: #334155 !important;
+    }
+    html[data-theme="light"] .fest-card-dates {
+      background: #f8fafc !important;
+      border: 1px solid #e2e8f0 !important;
+    }
+    html[data-theme="light"] .fest-date-val.lunar {
+      color: #b45309 !important;
+    }
+    html[data-theme="light"] .fest-date-val.solar,
+    html[data-theme="light"] .solar-date {
+      color: #1d4ed8 !important;
+    }
+    html[data-theme="light"] .solar-subnote {
+      color: #b45309 !important;
+    }
+    html[data-theme="light"] .countdown-tag.upcoming {
+      background: #dbeafe !important;
+      color: #1e40af !important;
+      border-color: #93c5fd !important;
+    }
+    html[data-theme="light"] .countdown-tag.today {
+      background: #dcfce7 !important;
+      color: #166534 !important;
+      border-color: #86efac !important;
+    }
+    html[data-theme="light"] .countdown-tag.passed {
+      background: #f1f5f9 !important;
+      color: #64748b !important;
+    }
+    html[data-theme="light"] .table-wrap {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+    }
+    html[data-theme="light"] th {
+      background: #f1f5f9 !important;
+      color: #334155 !important;
+      border-bottom-color: #cbd5e1 !important;
+    }
+    html[data-theme="light"] td {
+      color: #0f172a !important;
+      border-bottom-color: #e2e8f0 !important;
+    }
+    html[data-theme="light"] tr.main-row:hover {
+      background: #f8fafc !important;
+    }
+    html[data-theme="light"] tr.detail-row {
+      background: #f8fafc !important;
+    }
+    html[data-theme="light"] .year-chip {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+
+    /* Calendar View Light */
+    html[data-theme="light"] .cal-top-card,
+    html[data-theme="light"] .cal-grid-card,
+    html[data-theme="light"] .cal-inspector-card {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06) !important;
+    }
+    html[data-theme="light"] .cal-title-main {
+      color: #0f172a !important;
+    }
+    html[data-theme="light"] .cal-title-sub {
+      color: #b45309 !important;
+    }
+    html[data-theme="light"] .cal-nav-btn,
+    html[data-theme="light"] .cal-quick-select {
+      background: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    html[data-theme="light"] .cal-nav-btn.cal-today-btn {
+      background: #fef3c7 !important;
+      border-color: #f59e0b !important;
+      color: #92400e !important;
+    }
+    html[data-theme="light"] .cal-weekdays-row {
+      border-bottom-color: #e2e8f0 !important;
+      color: #475569 !important;
+    }
+    html[data-theme="light"] .cal-cell {
+      background: #f8fafc !important;
+      border-color: #e2e8f0 !important;
+    }
+    html[data-theme="light"] .cal-cell:hover {
+      background: #fffbeb !important;
+      border-color: #f59e0b !important;
+    }
+    html[data-theme="light"] .cal-cell.today {
+      background: #fef3c7 !important;
+      border-color: #d97706 !important;
+    }
+    html[data-theme="light"] .cal-cell.selected {
+      background: #eff6ff !important;
+      border-color: #2563eb !important;
+    }
+    html[data-theme="light"] .cal-solar-num {
+      color: #0f172a !important;
+    }
+    html[data-theme="light"] .cal-cell.today .cal-solar-num {
+      color: #b45309 !important;
+    }
+    html[data-theme="light"] .cal-cell.selected .cal-solar-num {
+      color: #1d4ed8 !important;
+    }
+    html[data-theme="light"] .cal-lunar-num {
+      color: #b45309 !important;
+    }
+    html[data-theme="light"] .cal-lunar-num.first-day {
+      background: #fee2e2 !important;
+      color: #b91c1c !important;
+      border-color: #fca5a5 !important;
+    }
+    html[data-theme="light"] .cal-lunar-num.full-moon {
+      background: #fef3c7 !important;
+      color: #92400e !important;
+      border-color: #fcd34d !important;
+    }
+    html[data-theme="light"] .cal-chip.fest {
+      background: #fee2e2 !important;
+      border-color: #fca5a5 !important;
+      color: #991b1b !important;
+    }
+    html[data-theme="light"] .cal-chip.family {
+      background: #dcfce7 !important;
+      border-color: #86efac !important;
+      color: #166534 !important;
+    }
+    html[data-theme="light"] .cal-insp-hero {
+      background: linear-gradient(145deg, #fffbeb 0%, #f8fafc 100%) !important;
+      border-color: #fcd34d !important;
+    }
+    html[data-theme="light"] .cal-insp-solar-num {
+      color: #0f172a !important;
+    }
+    html[data-theme="light"] .cal-insp-lunar-month,
+    html[data-theme="light"] .cal-insp-hours-text {
+      color: #334155 !important;
+    }
+    html[data-theme="light"] .cal-insp-hours-box {
+      background: #f8fafc !important;
+      border-color: #e2e8f0 !important;
+    }
+    html[data-theme="light"] .cal-legend-bar {
+      border-top-color: #e2e8f0 !important;
+    }
+
+    /* Modals, Bottom Sheet, Bottom Dock & Footer Light */
+    html[data-theme="light"] .modal {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    html[data-theme="light"] .form-group input,
+    html[data-theme="light"] .form-group select,
+    html[data-theme="light"] .form-group textarea {
+      background: #f8fafc !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+    }
+    html[data-theme="light"] .info-callout {
+      background: #eff6ff !important;
+      border-color: #93c5fd !important;
+      color: #1e3a8a !important;
+    }
+    html[data-theme="light"] .info-callout.warn {
+      background: #fffbeb !important;
+      border-color: #fcd34d !important;
+      color: #92400e !important;
+    }
+    html[data-theme="light"] .step-card {
+      background: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+    }
+    html[data-theme="light"] .step-card ol,
+    html[data-theme="light"] .step-card ul {
+      color: #334155 !important;
+    }
+    html[data-theme="light"] .toast-item {
+      background: #ffffff !important;
+      color: #0f172a !important;
+      border-color: #cbd5e1 !important;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+    }
+    html[data-theme="light"] .mobile-bottom-nav {
+      background: rgba(255, 255, 255, 0.96) !important;
+      border-top-color: #cbd5e1 !important;
+      box-shadow: 0 -4px 20px rgba(15, 23, 42, 0.08) !important;
+    }
+    html[data-theme="light"] .mobile-bottom-nav .nav-item {
+      color: #475569 !important;
+    }
+    html[data-theme="light"] .mobile-bottom-nav .nav-item.active {
+      color: #b45309 !important;
+      background: #fef3c7 !important;
+    }
+    html[data-theme="light"] .mobile-bottom-nav .nav-center-orb {
+      border-color: #ffffff !important;
+    }
+    html[data-theme="light"] .mobile-bottom-sheet {
+      background: #ffffff !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    html[data-theme="light"] .bottom-sheet-handle {
+      background: #cbd5e1 !important;
+    }
+    html[data-theme="light"] .modal-header {
+      border-bottom-color: #e2e8f0 !important;
+    }
+    html[data-theme="light"] .modal-title {
+      color: #92400e !important;
+    }
+    html[data-theme="light"] .modal-close-btn {
+      background: #f1f5f9 !important;
+      border-color: #cbd5e1 !important;
+      color: #334155 !important;
+    }
+    html[data-theme="light"] .tool-card-btn {
+      background: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+      color: #0f172a !important;
+    }
+    html[data-theme="light"] .tool-info strong {
+      color: #0f172a !important;
+    }
+    html[data-theme="light"] .tool-info span {
+      color: #475569 !important;
+    }
+    html[data-theme="light"] .app-footer {
+      color: #475569 !important;
+      border-top-color: #cbd5e1 !important;
+    }
+    html[data-theme="light"] .modal-kanban-board {
+      background: #ffffff !important;
+    }
+    html[data-theme="light"] .kanban-column {
+      background: #f8fafc !important;
+      border-color: #cbd5e1 !important;
+    }
+    html[data-theme="light"] .user-table-wrap {
+      background: #ffffff !important;
+    }
+    html[data-theme="light"] .user-table th {
+      background: #f1f5f9 !important;
+      color: #334155 !important;
+    }
+
 </style>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body class="guest-mode">
-  <!-- TIỆN ÍCH GÓC TRÊN BÊN PHẢI (CORNER FLOATING HUB - TIÊU GIẢM TỐI ĐA) -->
+  <!-- TIỆN ÍCH GÓC TRÊN BÊN PHẢI (CORNER FLOATING HUB + NÚT CHUYỂN SÁNG/TỐI) -->
   <div class="top-right-floating-hub" id="topRightHubWidget">
+    <button type="button" class="hub-theme-btn" id="btnQuickThemeToggle" onclick="toggleTheme()" title="Chuyển giao diện Sáng / Tối (Đọc rõ ngoài trời)" aria-label="Chuyển giao diện Sáng hoặc Tối">
+      <svg class="ui-svg icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><svg class="ui-svg icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+    </button>
+
     <!-- VIÊN THU GỌN MẶC ĐỊNH (HOVER HOẶC CHẠM TAY VÀO MỚI SHOW BẢNG) -->
     <div class="hub-trigger-pill" onclick="toggleHubManual(event)" title="Di chuột hoặc chạm để mở bảng điều khiển">
       <div id="hubUserTrigger" class="hub-user-trigger" style="display:none;">
@@ -3794,11 +4785,11 @@
         <span class="hub-trigger-role" id="hubTriggerRole">👑</span>
       </div>
       <div id="hubGuestTrigger" class="hub-guest-trigger">
-        <span class="hub-guest-icon">👤</span>
+        <span class="hub-guest-icon"><svg class="ui-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
         <span class="hub-trigger-name">Đăng Nhập</span>
       </div>
       <span class="hub-status-dot local" id="hubTriggerDot" title="Trạng thái Google Sheets"></span>
-      <span class="hub-chevron">▾</span>
+      <span class="hub-chevron"><svg class="ui-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
     </div>
 
     <!-- BẢNG MỞ RỘNG KHI RÊ CHUỘT / CHẠM TAY VÀO -->
@@ -3806,7 +4797,7 @@
       <!-- 1. KHU VỰC TÀI KHOẢN NGƯỜI DÙNG -->
       <div class="user-auth-zone" id="userAuthZone">
         <button type="button" class="btn-user-login" id="btnOpenAuthModal" onclick="openUserAuthModal('login')">
-          👤 Đăng Nhập / Đăng Ký
+          <svg class="ui-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg> <span>Đăng Nhập / Đăng Ký</span>
         </button>
         <div class="user-profile-badge" id="userProfileBadge" style="display:none;">
           <span class="user-avatar" id="userAvatarChar">A</span>
@@ -3816,10 +4807,10 @@
               <span class="user-role-badge member" id="userRoleBadge">Thành viên</span>
             </div>
             <div class="user-quick-actions">
-              <button type="button" class="user-action-link owner-only" onclick="openAdminKanbanModal()" title="Bảng điều hành kéo thả phân quyền">🎛️ Bảng Kéo Thả</button>
-              <button type="button" class="user-action-link owner-only" id="btnAdminManageUsers" onclick="openUserManagementModal()" title="Quản lý thành viên gia đình (khóa/mở khóa)">👥 Thành viên</button>
-              <button type="button" class="user-action-link" onclick="openChangePasswordModal()" title="Đổi mật khẩu cá nhân">🔑 Đổi MK</button>
-              <button type="button" class="user-action-link logout" onclick="logoutUser()" title="Đăng xuất khỏi tài khoản">🚪 Thoát</button>
+              <button type="button" class="user-action-link owner-only" onclick="openAdminKanbanModal()" title="Bảng điều hành kéo thả phân quyền"><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg> <span>Bảng Kéo Thả</span></button>
+              <button type="button" class="user-action-link owner-only" id="btnAdminManageUsers" onclick="openUserManagementModal()" title="Quản lý thành viên gia đình (khóa/mở khóa)"><svg class="ui-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> <span>Thành viên</span></button>
+              <button type="button" class="user-action-link" onclick="openChangePasswordModal()" title="Đổi mật khẩu cá nhân"><svg class="ui-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg> <span>Đổi MK</span></button>
+              <button type="button" class="user-action-link logout" onclick="logoutUser()" title="Đăng xuất khỏi tài khoản"><svg class="ui-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></svg> <span>Thoát</span></button>
             </div>
           </div>
         </div>
@@ -3843,10 +4834,10 @@
 
       <!-- 3. CÁC NÚT THAO TÁC TIỆN ÍCH -->
       <div class="sync-actions hub-actions-grid">
-        <button type="button" class="btn btn-cloud btn-sync-main" onclick="syncNowButton()">🔄 Đồng bộ ngay</button>
-        <button type="button" class="btn btn-share owner-only" onclick="exportGuestHTML()" title="Tải ra 1 file HTML đã nhúng sẵn link Google Sheets của bạn để gửi cho Khách mở xem ngay không cần cài đặt">📤 Xuất file</button>
-        <button type="button" class="btn owner-only" onclick="openCloudConfigModal()">⚙️ Cấu hình</button>
-        <button type="button" class="btn owner-only" onclick="openGuideModal()">📖 Hướng dẫn</button>
+        <button type="button" class="btn btn-cloud btn-sync-main" onclick="syncNowButton()"><svg class="ui-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg> <span>Đồng bộ ngay</span></button>
+        <button type="button" class="btn btn-share owner-only" onclick="exportGuestHTML()" title="Tải ra 1 file HTML đã nhúng sẵn link Google Sheets của bạn để gửi cho Khách mở xem ngay không cần cài đặt"><svg class="ui-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></svg> <span>Xuất file</span></button>
+        <button type="button" class="btn owner-only" onclick="openCloudConfigModal()"><svg class="ui-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg> <span>Cấu hình</span></button>
+        <button type="button" class="btn owner-only" onclick="openGuideModal()"><svg class="ui-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg> <span>Hướng dẫn</span></button>
       </div>
     </div>
   </div>
@@ -3960,7 +4951,7 @@
   <!-- NÚT MỞ RỘNG THÔNG TIN DÀNH RIÊNG CHO MOBILE -->
   <div class="mobile-intro-toggle-bar">
     <button type="button" class="btn-mobile-intro" id="btnToggleMobileIntro" onclick="toggleMobileIntro()" title="Xem giới thiệu &amp; tác giả">
-      <span>ℹ️ Giới thiệu &amp; Tác giả MH-SAMA</span> <span id="introChevron">▾</span>
+      <svg class="ui-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg> <span>Giới thiệu &amp; Tác giả MH-SAMA</span> <span id="introChevron">▾</span>
     </button>
   </div>
 
@@ -3985,7 +4976,7 @@
         <button type="button" class="tab-btn-add owner-only" onclick="openManageRegionsModal()" title="Tạo hoặc quản lý thêm vùng miền mới">+ Thêm miền</button>
       </div>
       <button type="button" class="btn-toggle-toolbar" id="btnToggleToolbarCollapse" onclick="toggleToolbarCollapse()" title="Thu gọn hoặc mở rộng bộ lọc">
-        <span id="toolbarToggleIcon">🔼</span> <span id="toolbarToggleText">Thu gọn</span>
+        <span id="toolbarToggleIcon" class="toolbar-toggle-arrow"><svg class="ui-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></span> <span id="toolbarToggleText">Thu gọn</span>
       </button>
     </div>
 
@@ -3993,26 +4984,30 @@
     <div class="toolbar-collapsible-zone" id="toolbarCollapsibleZone">
       <div class="right-controls">
         <div class="search-box-wrapper">
-          <span class="search-icon-inside">🔍</span>
+          <span class="search-icon-inside"><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
           <input type="text" id="searchInput" class="search-input" placeholder="Tìm tên, tỉnh thành (có/không dấu)..." oninput="handleSearchInputChange(this)" />
-          <button type="button" id="searchClearBtn" class="search-clear-btn" onclick="clearSearchInput()" title="Xóa tìm kiếm" style="display:none;">✕</button>
+          <button type="button" id="searchClearBtn" class="search-clear-btn" onclick="clearSearchInput()" title="Xóa tìm kiếm" style="display:none;" aria-label="Xóa từ khóa tìm kiếm"><svg class="ui-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+          <button type="button" id="btnVoiceSearch" class="search-voice-btn" onclick="startVoiceSearch()" title="Tìm bằng giọng nói tiếng Việt" aria-label="Tìm kiếm bằng giọng nói"><svg class="ui-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg></button>
         </div>
         <div class="controls-middle-row">
           <div class="view-toggle-wrap">
             <button type="button" class="view-toggle-btn active" id="btnViewCard" onclick="setViewMode('card')">
-              <span class="view-label-desktop">🎴 Dạng Thẻ</span>
-              <span class="view-label-mobile">🎴 Thẻ</span>
+              <svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              <span class="view-label-desktop">Dạng Thẻ</span>
+              <span class="view-label-mobile">Thẻ</span>
             </button>
             <button type="button" class="view-toggle-btn" id="btnViewTable" onclick="setViewMode('table')">
-              <span class="view-label-desktop">📋 Dạng Bảng</span>
-              <span class="view-label-mobile">📋 Bảng</span>
+              <svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M3 15h18"/></svg>
+              <span class="view-label-desktop">Dạng Bảng</span>
+              <span class="view-label-mobile">Bảng</span>
             </button>
             <button type="button" class="view-toggle-btn" id="btnViewCalendar" onclick="setViewMode('calendar')">
-              <span class="view-label-desktop">📅 Dạng Lịch Tháng</span>
-              <span class="view-label-mobile">🗓️ Lịch</span>
+              <svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>
+              <span class="view-label-desktop">Dạng Lịch Tháng</span>
+              <span class="view-label-mobile">Lịch</span>
             </button>
           </div>
-          <button type="button" class="btn-customize-cols owner-only" id="btnCustomizeTableCols" onclick="openTableColumnsModal()" title="Kéo thả & chỉnh sửa cột trong Dạng Bảng (Lưu lại)">⚙️ Cột</button>
+          <button type="button" class="btn-customize-cols owner-only" id="btnCustomizeTableCols" onclick="openTableColumnsModal()" title="Kéo thả & chỉnh sửa cột trong Dạng Bảng (Lưu lại)"><svg class="ui-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></svg> <span>Cột</span></button>
           <select id="sortSelect" class="sort-select" onchange="renderTable()" title="Chọn cách sắp xếp danh sách lễ hội">
             <option value="upcoming" selected>⏳ Sắp diễn ra gần nhất (Mặc định)</option>
             <option value="date_asc">📅 Ngày Dương lịch (T1 → T12)</option>
@@ -4047,20 +5042,48 @@
     </div>
   </div>
 
+  <!-- Thanh tóm tắt kết quả lọc nhanh (Hiển thị X / Y sự kiện & Xóa bộ lọc) -->
+  <div class="filter-result-bar" id="filterResultSummaryBar">
+    <div class="filter-result-left">
+      <span class="filter-result-count" id="filterResultCountText">Đang tải danh sách...</span>
+      <div class="filter-active-chips" id="filterActiveChips"></div>
+    </div>
+    <button type="button" class="btn-clear-all-filters" id="btnClearAllFilters" onclick="clearAllFilters()" style="display:none;">
+      <svg class="ui-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg> <span>Xóa bộ lọc</span>
+    </button>
+  </div>
+
   <div class="action-bar">
-    <button type="button" class="btn btn-mobile-extra-tools" id="btnMobileExtraTools" onclick="openMobileToolsModal()" title="Mở các tiện ích xuất file, sao lưu...">⚙️ Tiện ích</button>
-    <button class="btn btn-primary owner-only" onclick="openModal()">+ Thêm lễ hội mới</button>
-    <button class="btn btn-kanban owner-only" id="btnOpenKanbanModal" onclick="openAdminKanbanModal()" title="Bảng điều hành kéo thả phân quyền: Công khai &amp; Nội bộ thành viên">🎛️ Bảng Kéo Thả Phân Quyền</button>
-    <button class="btn btn-household owner-only" id="btnOpenHouseholdModal" onclick="openHouseholdManagerModal()" title="Quản lý phân nhánh các Hộ gia đình và thành viên">🏠 Hộ Gia Đình</button>
-    <button class="btn btn-family" id="btnAddFamilyEvent" style="display:none;" onclick="openAddFamilyEventModal()" title="Thêm ngày giỗ, kỷ niệm gia đình nội bộ (chỉ riêng tài khoản của bạn xem được)">🏡 Thêm Lễ / Đám Giỗ Gia Đình</button>
-    <button class="btn btn-propose guest-only" onclick="openGuestProposalModal()" title="Đề xuất thêm ngày lễ hội mới vào hàng chờ để Admin xét duyệt">📝 Đề xuất lễ hội mới</button>
-    <button class="btn btn-queue owner-only" id="pendingQueueBtn" onclick="openPendingQueueModal()" title="Xem và xét duyệt các lễ hội do Khách truy cập đề xuất">⏳ Hàng chờ duyệt <span class="queue-badge" id="pendingQueueCountBadge">0</span></button>
-    <button class="btn owner-only" onclick="openManageRegionsModal()">🗺️ Quản lý Vùng miền</button>
-    <button class="btn" onclick="exportCSV()">📥 Xuất bảng ra Excel (CSV)</button>
-    <button class="btn" onclick="exportJSON()">💾 Sao lưu dữ liệu (.json)</button>
-    <button class="btn owner-only" onclick="triggerImportJSON()">📂 Khôi phục dữ liệu (.json)</button>
-    <button class="btn owner-only" onclick="resetDefaults()" title="Khôi phục lại 12 lễ hội gốc">🔄 Mặc định</button>
-    <button class="btn owner-only" id="undoLocalBtn" style="display:none;" onclick="undoLastLocalChange()" title="Hoàn tác thao tác thay đổi vừa rồi trên trình duyệt">↩️ Hoàn tác</button>
+    <button type="button" class="btn btn-mobile-extra-tools" id="btnMobileExtraTools" onclick="openMobileToolsModal()" title="Mở các tiện ích xuất file, sao lưu..."><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg> <span>Tiện ích</span></button>
+    <button type="button" class="btn btn-primary owner-only" onclick="openModal()"><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg> <span>Thêm lễ hội mới</span></button>
+    <button type="button" class="btn btn-family" id="btnAddFamilyEvent" style="display:none;" onclick="openAddFamilyEventModal()" title="Thêm ngày giỗ, kỷ niệm gia đình nội bộ (chỉ riêng tài khoản của bạn xem được)"><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg> <span>Thêm Lễ / Đám Giỗ Gia Đình</span></button>
+    <button type="button" class="btn btn-propose guest-only" onclick="openGuestProposalModal()" title="Đề xuất thêm ngày lễ hội mới vào hàng chờ để Admin xét duyệt"><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg> <span>Đề xuất lễ hội mới</span></button>
+    <button type="button" class="btn btn-queue owner-only" id="pendingQueueBtn" onclick="openPendingQueueModal()" title="Xem và xét duyệt các lễ hội do Khách truy cập đề xuất"><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg> <span>Hàng chờ duyệt</span> <span class="queue-badge" id="pendingQueueCountBadge">0</span></button>
+
+    <!-- Dropdown nhóm nút Quản trị & Dữ liệu trên PC (tránh tràn 2 hàng nút) -->
+    <div class="action-dropdown-wrap" id="pcActionDropdownWrap">
+      <button type="button" class="btn btn-more-actions" id="btnPcMoreActions" onclick="togglePcActionDropdown(event)" title="Mở nhóm công cụ Quản trị & Xuất/Nhập dữ liệu">
+        <svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg> <span>Quản trị &amp; Dữ liệu</span> <svg class="ui-svg" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <div class="action-dropdown-menu" id="pcActionDropdownMenu" onclick="event.stopPropagation()">
+        <div class="action-dropdown-section owner-only">
+          <div class="action-dropdown-title">Quản trị hệ thống</div>
+          <button type="button" class="action-dropdown-item owner-only" id="btnOpenKanbanModal" onclick="openAdminKanbanModal(); closePcActionDropdown();"><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 7v7"/><path d="M12 7v4"/><path d="M16 7v9"/></svg> <span>Bảng Kéo Thả Phân Quyền</span></button>
+          <button type="button" class="action-dropdown-item owner-only" id="btnOpenHouseholdModal" onclick="openHouseholdManagerModal(); closePcActionDropdown();"><svg class="ui-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg> <span>Phân nhánh Hộ Gia Đình</span></button>
+          <button type="button" class="action-dropdown-item owner-only" onclick="openManageRegionsModal(); closePcActionDropdown();"><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> <span>Quản lý Vùng miền</span></button>
+          <button type="button" class="action-dropdown-item owner-only" id="undoLocalBtn" style="display:none;" onclick="undoLastLocalChange(); closePcActionDropdown();"><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg> <span>Hoàn tác thay đổi vừa rồi</span></button>
+          <div class="action-dropdown-divider"></div>
+        </div>
+        <div class="action-dropdown-section">
+          <div class="action-dropdown-title">Xuất &amp; Sao lưu dữ liệu</div>
+          <button type="button" class="action-dropdown-item" onclick="exportCSV(); closePcActionDropdown();"><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg> <span>Xuất bảng ra Excel (CSV)</span></button>
+          <button type="button" class="action-dropdown-item" onclick="exportJSON(); closePcActionDropdown();"><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg> <span>Sao lưu dữ liệu (.json)</span></button>
+          <button type="button" class="action-dropdown-item owner-only" onclick="triggerImportJSON(); closePcActionDropdown();"><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg> <span>Khôi phục dữ liệu (.json)</span></button>
+          <button type="button" class="action-dropdown-item danger owner-only" onclick="resetDefaults(); closePcActionDropdown();"><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg> <span>Khôi phục 12 lễ hội gốc</span></button>
+        </div>
+      </div>
+    </div>
+
     <input type="file" id="importFile" accept=".json" style="display:none" onchange="importJSON(event)" />
   </div>
 
@@ -4792,7 +5815,7 @@
 <!-- Modal Quản Lý Thành Viên (Chỉ dành cho Admin) -->
 
 <!-- Modal Bảng Điều Hành Lễ Hội & Kéo Thả Phân Quyền (Admin Workspace) -->
-<div class="modal-overlay" id="adminKanbanModal" onclick="if(event.target===this)closeAdminKanbanModal()" style="z-index: 9999;">
+<div class="modal-overlay" id="adminKanbanModal" onclick="if(event.target===this)closeAdminKanbanModal()" style="z-index: 10055 !important;">
   <div class="modal modal-kanban-board">
     <div class="kanban-header">
       <div class="kanban-title-area">
@@ -4868,7 +5891,7 @@
 </div>
 
 <!-- Modal Thiết Lập Phân Quyền Nhanh khi Thả vào Khung Nội Bộ -->
-<div class="modal-overlay" id="kanbanQuickPermModal" onclick="if(event.target===this)closeKanbanQuickPermModal()" style="z-index: 10005;">
+<div class="modal-overlay" id="kanbanQuickPermModal" onclick="if(event.target===this)closeKanbanQuickPermModal()" style="z-index: 10060 !important;">
   <div class="modal" style="max-width: 540px;">
     <h2>
       <span>🎯 Thiết Lập Phân Quyền Người Xem</span>
@@ -6050,6 +7073,11 @@
   function updateFavBadges() {
     const badge = document.getElementById("favCountBadge");
     if (badge) badge.textContent = String(favorites.length);
+    const mobBadge = document.getElementById("mNavFavBadge");
+    if (mobBadge) {
+      mobBadge.textContent = String(favorites.length);
+      mobBadge.style.display = favorites.length > 0 ? "inline-flex" : "none";
+    }
   }
 
   // Quản lý chế độ xem (Dạng Thẻ vs Dạng Bảng)
@@ -9607,6 +10635,9 @@
     const gridEl = document.getElementById("festGrid");
     if (gridEl) gridEl.innerHTML = "";
 
+    const totalViewableCount = getApprovedFestivals().filter(f => canViewFestival(f)).length;
+    updateFilterResultSummaryBar(0 === filtered.length ? 0 : filtered.length, totalViewableCount, rawKeyword, selectedSolarMonth);
+
     if (filtered.length === 0) {
       const emptyTr = document.createElement("tr");
       emptyTr.innerHTML = `
@@ -9745,6 +10776,16 @@
     }
     if (headerCount) {
       headerCount.textContent = `${pendingCount} đề xuất`;
+    }
+    const mToolPendingBadge = document.getElementById("mToolPendingBadge");
+    if (mToolPendingBadge) {
+      mToolPendingBadge.textContent = String(pendingCount);
+      mToolPendingBadge.style.display = pendingCount > 0 ? "inline-flex" : "none";
+    }
+    const mNavToolsDot = document.getElementById("mNavToolsPendingDot");
+    if (mNavToolsDot) {
+      const isPrivilegedNow = currentUser && (currentUser.role === "superadmin" || currentUser.role === "moderator" || isOwnerUnlocked);
+      mNavToolsDot.style.display = (isPrivilegedNow && pendingCount > 0) ? "block" : "none";
     }
   }
 
@@ -11350,11 +12391,9 @@
 
     if (collapsed) {
       toolbar.classList.add("is-collapsed");
-      if (toggleIcon) toggleIcon.textContent = "🔽";
       updateToolbarCollapseButtonText();
     } else {
       toolbar.classList.remove("is-collapsed");
-      if (toggleIcon) toggleIcon.textContent = "🔼";
       if (toggleText) toggleText.textContent = "Thu gọn";
       if (toggleBtn) toggleBtn.classList.remove("has-active-filters");
     }
@@ -11390,9 +12429,164 @@
     } catch (e) {}
   }
 
+
+  // =========================================================================
+  // GÓI 1 + 2 + 3: THEME SÁNG/TỐI, DROPDOWN PC, BỘ ĐẾM LỌC & TÌM GIỌNG NÓI
+  // =========================================================================
+  function applyTheme(theme) {
+    const clean = (theme === "light") ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", clean);
+    const metaTheme = document.getElementById("metaThemeColor");
+    if (metaTheme) {
+      metaTheme.setAttribute("content", clean === "light" ? "#f8fafc" : "#0e1322");
+    }
+    const mThemeTitle = document.getElementById("mToolThemeTitle");
+    const mThemeDesc = document.getElementById("mToolThemeDesc");
+    if (mThemeTitle) {
+      mThemeTitle.textContent = (clean === "light") ? "Chế độ Tối (Ban đêm)" : "Chế độ Sáng (Ngoài trời)";
+    }
+    if (mThemeDesc) {
+      mThemeDesc.textContent = (clean === "light") ? "Đang bật nền Sáng dễ đọc ngoài nắng" : "Đang bật nền Tối dịu mắt";
+    }
+  }
+
+  function initTheme() {
+    const saved = safeGetStorage("vn_festivals_theme");
+    applyTheme(saved === "light" ? "light" : "dark");
+  }
+
+  function toggleTheme() {
+    const curr = document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+    const next = curr === "light" ? "dark" : "light";
+    applyTheme(next);
+    safeSetStorage("vn_festivals_theme", next);
+    showToast(next === "light" ? "☀️ Đã chuyển sang Giao diện Sáng (Rõ ngoài trời)" : "🌙 Đã chuyển sang Giao diện Tối (Dịu mắt)", "info");
+  }
+
+  function togglePcActionDropdown(event) {
+    if (event) event.stopPropagation();
+    const wrap = document.getElementById("pcActionDropdownWrap");
+    if (!wrap) return;
+    wrap.classList.toggle("is-open");
+  }
+
+  function closePcActionDropdown() {
+    const wrap = document.getElementById("pcActionDropdownWrap");
+    if (wrap) wrap.classList.remove("is-open");
+  }
+
+  document.addEventListener("click", function(e) {
+    const wrap = document.getElementById("pcActionDropdownWrap");
+    if (wrap && !wrap.contains(e.target)) {
+      wrap.classList.remove("is-open");
+    }
+  });
+
+  document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") {
+      closePcActionDropdown();
+      closeMobileToolsModal();
+    }
+  });
+
+  function updateFilterResultSummaryBar(shownCount, totalCount, rawKeyword, selectedSolarMonth) {
+    const countEl = document.getElementById("filterResultCountText");
+    const chipsEl = document.getElementById("filterActiveChips");
+    const clearBtn = document.getElementById("btnClearAllFilters");
+    if (!countEl) return;
+
+    countEl.innerHTML = `Hiển thị <strong>${shownCount}</strong> / ${totalCount} lễ hội`;
+
+    const chips = [];
+    if (currentRegion && currentRegion !== "Tất cả") {
+      chips.push(`<span class="filter-chip-pill">Vùng: ${escapeHTML(currentRegion)}</span>`);
+    }
+    if (selectedSolarMonth) {
+      chips.push(`<span class="filter-chip-pill">Tháng ${String(selectedSolarMonth).padStart(2, "0")}</span>`);
+    }
+    if (rawKeyword) {
+      chips.push(`<span class="filter-chip-pill">Từ khóa: "${escapeHTML(rawKeyword)}"</span>`);
+    }
+
+    if (chipsEl) chipsEl.innerHTML = chips.join("");
+    if (clearBtn) clearBtn.style.display = chips.length > 0 ? "inline-flex" : "none";
+  }
+
+  function clearAllFilters() {
+    currentRegion = "Tất cả";
+    const sInput = document.getElementById("searchInput");
+    if (sInput) sInput.value = "";
+    const clearBtn = document.getElementById("searchClearBtn");
+    if (clearBtn) clearBtn.style.display = "none";
+    const mSel = document.getElementById("solarMonthSelect");
+    if (mSel) mSel.value = "all";
+    renderTable();
+    showToast("Đã xóa toàn bộ bộ lọc, hiển thị tất cả lễ hội.", "info");
+  }
+
+  let voiceRecognitionInstance = null;
+  function initVoiceSearch() {
+    const btn = document.getElementById("btnVoiceSearch");
+    if (!btn) return;
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRec) {
+      btn.style.display = "inline-flex";
+    } else {
+      btn.style.display = "none";
+    }
+  }
+
+  function startVoiceSearch() {
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const btn = document.getElementById("btnVoiceSearch");
+    if (!SpeechRec) {
+      showToast("Trình duyệt hiện tại chưa hỗ trợ tìm kiếm bằng giọng nói.", "warn");
+      return;
+    }
+    if (voiceRecognitionInstance) {
+      try { voiceRecognitionInstance.stop(); } catch (e) {}
+      voiceRecognitionInstance = null;
+      if (btn) btn.classList.remove("is-listening");
+      return;
+    }
+    try {
+      const rec = new SpeechRec();
+      rec.lang = "vi-VN";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      voiceRecognitionInstance = rec;
+      if (btn) btn.classList.add("is-listening");
+      showToast("🎙️ Đang nghe... Hãy nói tên lễ hội hoặc tỉnh thành", "info");
+
+      rec.onresult = function(event) {
+        const transcript = (event.results && event.results[0] && event.results[0][0]) ? event.results[0][0].transcript : "";
+        const cleanText = String(transcript || "").trim().replace(/[.,!?]+$/, "");
+        const sInput = document.getElementById("searchInput");
+        if (sInput && cleanText) {
+          sInput.value = cleanText;
+          handleSearchInputChange(sInput);
+          showToast(`Đã nhận dạng: "${cleanText}"`, "success");
+        }
+      };
+      rec.onerror = function() {
+        showToast("Không nhận được giọng nói rõ, vui lòng thử lại!", "warn");
+      };
+      rec.onend = function() {
+        voiceRecognitionInstance = null;
+        if (btn) btn.classList.remove("is-listening");
+      };
+      rec.start();
+    } catch (err) {
+      voiceRecognitionInstance = null;
+      if (btn) btn.classList.remove("is-listening");
+    }
+  }
+
   // KHỞI CHẠY HỆ THỐNG BAN ĐẦU (Đặt ở cuối cùng sau khi nạp toàn bộ biến & hàm)
   // ==========================================================================
   try {
+    initTheme();
+    initVoiceSearch();
     reloadFestivalsFromLocalStorage();
     loadHouseholdsFromStorage();
     renderHouseholdChipsForPickers();
@@ -11450,12 +12644,18 @@
   function openMobileToolsModal() {
     const modal = document.getElementById("mobileToolsModal");
     if (modal) {
-      // Đồng bộ hiển thị nút lễ gia đình trong mobile modal
+      // Đồng bộ hiển thị nút lễ gia đình & hoàn tác trong mobile modal
       const famMainBtn = document.getElementById("btnAddFamilyEvent");
       const famToolBtn = document.getElementById("mToolFamilyBtn");
       if (famToolBtn && famMainBtn) {
         famToolBtn.style.display = (famMainBtn.style.display !== "none") ? "flex" : "none";
       }
+      const undoMainBtn = document.getElementById("undoLocalBtn");
+      const undoToolBtn = document.getElementById("mToolUndoBtn");
+      if (undoToolBtn && undoMainBtn) {
+        undoToolBtn.style.display = (undoMainBtn.style.display !== "none") ? "flex" : "none";
+      }
+      applyTheme(document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark");
       modal.style.display = "flex";
       document.body.style.overflow = "hidden";
     }
@@ -11486,27 +12686,29 @@
     <span class="btn-top-text">Lên đầu</span>
   </button>
 
-  <!-- THANH ĐIỀU HƯỚNG NHANH CỐ ĐỊNH Ở ĐÁY TRÌNH DUYỆT ĐIỆN THOẠI (MOBILE BOTTOM DOCK) -->
+  <!-- THANH ĐIỀU HƯỚNG NHANH CỐ ĐỊNH Ở ĐÁY TRÌNH DUYỆT ĐIỆN THOẠI (MOBILE BOTTOM DOCK - NÚT LỊCH NỔI GIỮA) -->
   <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Điều hướng nhanh trên điện thoại">
     <button type="button" class="nav-item active" id="mNavCard" onclick="setViewMode('card')">
-      <span class="nav-icon">🎴</span>
+      <span class="nav-icon"><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg></span>
       <span class="nav-label">Thẻ</span>
     </button>
-    <button type="button" class="nav-item" id="mNavCalendar" onclick="setViewMode('calendar')">
-      <span class="nav-icon">🗓️</span>
+    <button type="button" class="nav-item" id="mNavFav" onclick="quickFilterFav()">
+      <span class="nav-icon"><svg class="ui-svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span>
+      <span class="nav-label">Yêu thích</span>
+      <span class="nav-mini-badge" id="mNavFavBadge" style="display:none;">0</span>
+    </button>
+    <button type="button" class="nav-item nav-item-center" id="mNavCalendar" onclick="setViewMode('calendar')">
+      <span class="nav-center-orb"><svg class="ui-svg" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/></svg></span>
       <span class="nav-label">Lịch</span>
     </button>
-    <button type="button" class="nav-item" id="mNavFav" onclick="quickFilterFav()">
-      <span class="nav-icon">❤️</span>
-      <span class="nav-label">Yêu thích</span>
-    </button>
     <button type="button" class="nav-item" id="mNavSearch" onclick="focusMobileSearch()">
-      <span class="nav-icon">🔍</span>
+      <span class="nav-icon"><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg></span>
       <span class="nav-label">Tìm kiếm</span>
     </button>
     <button type="button" class="nav-item" id="mNavTools" onclick="openMobileToolsModal()">
-      <span class="nav-icon">⚙️</span>
+      <span class="nav-icon"><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg></span>
       <span class="nav-label">Tiện ích</span>
+      <span class="nav-pending-dot" id="mNavToolsPendingDot" style="display:none;"></span>
     </button>
   </nav>
 
@@ -11515,58 +12717,86 @@
     <div class="modal-card mobile-bottom-sheet" onclick="event.stopPropagation()">
       <div class="bottom-sheet-handle"></div>
       <div class="modal-header">
-        <h3 class="modal-title">⚙️ Tiện Ích &amp; Dữ Liệu</h3>
-        <button type="button" class="modal-close-btn" onclick="closeMobileToolsModal()">&times;</button>
+        <h3 class="modal-title"><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg> <span>Tiện Ích &amp; Quản Trị</span></h3>
+        <button type="button" class="modal-close-btn" onclick="closeMobileToolsModal()" aria-label="Đóng">&times;</button>
       </div>
       <div class="mobile-tools-content">
         <div class="tools-grid">
+          <button type="button" class="tool-card-btn" id="mToolThemeBtn" onclick="toggleTheme(); closeMobileToolsModal();">
+            <span class="tool-icon"><svg class="ui-svg icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg></span>
+            <div class="tool-info">
+              <strong id="mToolThemeTitle">Chế độ Sáng (Ngoài trời)</strong>
+              <span id="mToolThemeDesc">Đang bật nền Tối dịu mắt</span>
+            </div>
+          </button>
           <button type="button" class="tool-card-btn" onclick="exportCSV(); closeMobileToolsModal();">
-            <span class="tool-icon">📥</span>
+            <span class="tool-icon"><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg></span>
             <div class="tool-info">
               <strong>Xuất Excel (CSV)</strong>
               <span>Tải danh sách lễ hội về máy</span>
             </div>
           </button>
           <button type="button" class="tool-card-btn" onclick="exportJSON(); closeMobileToolsModal();">
-            <span class="tool-icon">💾</span>
+            <span class="tool-icon"><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg></span>
             <div class="tool-info">
               <strong>Sao lưu (.json)</strong>
               <span>Lưu bản sao dữ liệu an toàn</span>
             </div>
           </button>
-          <button type="button" class="tool-card-btn owner-only" onclick="triggerImportJSON(); closeMobileToolsModal();">
-            <span class="tool-icon">📂</span>
+          <button type="button" class="tool-card-btn owner-only" id="mToolPendingBtn" onclick="openPendingQueueModal(); closeMobileToolsModal();">
+            <span class="tool-icon"><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
             <div class="tool-info">
-              <strong>Khôi phục (.json)</strong>
-              <span>Nạp lại dữ liệu từ file sao lưu</span>
+              <strong>Hàng chờ duyệt <span class="tool-badge-inline" id="mToolPendingBadge" style="display:none;">0</span></strong>
+              <span>Xét duyệt lễ hội khách đề xuất</span>
             </div>
           </button>
-          <button type="button" class="tool-card-btn owner-only" onclick="resetDefaults(); closeMobileToolsModal();">
-            <span class="tool-icon">🔄</span>
+          <button type="button" class="tool-card-btn owner-only" onclick="openManageRegionsModal(); closeMobileToolsModal();">
+            <span class="tool-icon"><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></span>
             <div class="tool-info">
-              <strong>12 Lễ Hội Gốc</strong>
-              <span>Đặt lại dữ liệu ban đầu</span>
+              <strong>Quản lý Vùng miền</strong>
+              <span>Thêm, xóa hoặc đặt lại thứ tự</span>
             </div>
           </button>
           <button type="button" class="tool-card-btn owner-only" onclick="openAdminKanbanModal(); closeMobileToolsModal();">
-            <span class="tool-icon">🎛️</span>
+            <span class="tool-icon"><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M8 7v7"/><path d="M12 7v4"/><path d="M16 7v9"/></svg></span>
             <div class="tool-info">
               <strong>Kéo Thả Phân Quyền</strong>
               <span>Quản lý Công khai &amp; Nội bộ</span>
             </div>
           </button>
           <button type="button" class="tool-card-btn owner-only" onclick="openHouseholdManagerModal(); closeMobileToolsModal();">
-            <span class="tool-icon">🏠</span>
+            <span class="tool-icon"><svg class="ui-svg" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
             <div class="tool-info">
               <strong>Hộ Gia Đình</strong>
-              <span>Quản lý hộ &amp; phân nhánh thành viên</span>
+              <span>Quản lý hộ &amp; thành viên</span>
+            </div>
+          </button>
+          <button type="button" class="tool-card-btn owner-only" onclick="triggerImportJSON(); closeMobileToolsModal();">
+            <span class="tool-icon"><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 1.5-2.9A2 2 0 0 1 9.24 10H20a2 2 0 0 1 1.94 2.5l-1.54 6a2 2 0 0 1-1.95 1.5H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h3.9a2 2 0 0 1 1.69.9l.81 1.2a2 2 0 0 0 1.67.9H18a2 2 0 0 1 2 2v2"/></svg></span>
+            <div class="tool-info">
+              <strong>Khôi phục (.json)</strong>
+              <span>Nạp lại dữ liệu từ file sao lưu</span>
+            </div>
+          </button>
+          <button type="button" class="tool-card-btn owner-only" onclick="resetDefaults(); closeMobileToolsModal();">
+            <span class="tool-icon"><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <div class="tool-info">
+              <strong>12 Lễ Hội Gốc</strong>
+              <span>Đặt lại dữ liệu ban đầu</span>
+            </div>
+          </button>
+          <button type="button" class="tool-card-btn owner-only" id="mToolUndoBtn" style="display:none;" onclick="undoLastLocalChange(); closeMobileToolsModal();">
+            <span class="tool-icon"><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg></span>
+            <div class="tool-info">
+              <strong>Hoàn tác</strong>
+              <span>Khôi phục thao tác vừa thay đổi</span>
             </div>
           </button>
           <button type="button" class="tool-card-btn btn-family-tool" id="mToolFamilyBtn" style="display:none;" onclick="openAddFamilyEventModal(); closeMobileToolsModal();">
-            <span class="tool-icon">🏡</span>
+            <span class="tool-icon"><svg class="ui-svg" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
             <div class="tool-info">
               <strong>Lễ / Giỗ Gia Đình</strong>
-              <span>Thêm ngày kỷ niệm gia đình nội bộ</span>
+              <span>Thêm ngày kỷ niệm nội bộ</span>
             </div>
           </button>
         </div>

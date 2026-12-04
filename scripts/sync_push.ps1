@@ -44,15 +44,7 @@ if (-not $git) {
     exit 1
 }
 
-# 1. Tu dong dong bo web asset sang thu muc Android
-$androidAsset = Join-Path $rootDir "android\app\src\main\assets\www\index.html"
-$webIndex = Join-Path $rootDir "index.html"
-if (Test-Path $androidAsset) {
-    Write-Host "[*] Dang dong bo file index.html sang thu muc Android Assets..." -ForegroundColor DarkGray
-    Copy-Item -Path $webIndex -Destination $androidAsset -Force
-}
-
-# 2. Kiem tra cac file thay doi trong thu muc lam viec
+# 1. Kiem tra cac file thay doi trong thu muc lam viec
 $statusLines = & $git status --porcelain
 $hasWorkingChanges = ($statusLines | Measure-Object).Count -gt 0
 

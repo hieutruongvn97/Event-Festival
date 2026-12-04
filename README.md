@@ -3,7 +3,7 @@
 Ứng dụng Tra cứu & Đối chiếu Lịch Âm - Dương các ngày Lễ hội truyền thống và sự kiện tiêu biểu tại 63 tỉnh thành Việt Nam từ năm 2026 đến năm 2099.
 
 - **Tác giả / Biên soạn:** MH-SAMA
-- **Kiến trúc:** Single-File Web App (HTML5 + CSS3 Dark Mode + Vanilla JS ES6+) kết hợp Cloud Database Google Sheets & Google Apps Script (`Code.gs`).
+- **Kiến trúc:** Single-File Web App (HTML5 + CSS3 Sáng/Tối + Vanilla JS ES6+, tối ưu cả PC & Mobile Web) kết hợp Cloud Database Google Sheets & Google Apps Script (`Code.gs`).
 - **Mã khóa Chủ sở hữu (Admin Key):** `HIEUADMIN`
 
 ---
@@ -21,9 +21,7 @@
 
 ## 📂 Cấu trúc thư mục
 
-- `index.html` / `TraCuuLeHoi_v1.8.html`: File ứng dụng web hoàn chỉnh, mở trực tiếp trên trình duyệt hoặc host tĩnh.
+- `index.html`: File ứng dụng web hoàn chỉnh, mở trực tiếp trên trình duyệt hoặc host tĩnh.
 - `Code.gs`: Mã nguồn Google Apps Script triển khai backend Web App kết nối Google Sheets.
 - `antigravity_env_config.json`: File cấu hình môi trường chuẩn hóa cho Antigravity IDE.
 - `ANTIGRAVITY_PROJECT_DOCS.md`: Tài liệu kiến trúc và hướng dẫn vận hành chuyên sâu.
-- `android/`: Dự án đóng gói Android APK (WebView Native App).
-- `.github/workflows/`: Quy trình tự động build file APK khi đẩy code lên GitHub.
